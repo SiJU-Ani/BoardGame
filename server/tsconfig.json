@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@worldopoly/shared": ["../shared/src"]
+    },
+    "noEmit": true
+  },
+  "include": ["src"],
+  "references": [{ "path": "../shared" }]
+}

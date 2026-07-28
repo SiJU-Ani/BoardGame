@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0a0f;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #12121a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4A90D9;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6BA5E7;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(74, 144, 217, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(74, 144, 217, 0.1);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(74, 144, 217, 0.3);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #4A90D9, #9B59B6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+    background: linear-gradient(135deg, #4A90D9, #357ABD);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(74, 144, 217, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+    background: rgba(74, 144, 217, 0.15);
+    border: 1px solid rgba(74, 144, 217, 0.3);
+    color: #4A90D9;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(74, 144, 217, 0.25);
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+    color: white;
+  }
+
+  .btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg font-medium transition-all duration-200 outline-none;
+    background: rgba(35, 35, 64, 0.8);
+    border: 1px solid rgba(74, 144, 217, 0.2);
+    color: white;
+  }
+
+  .input-field:focus {
+    border-color: #4A90D9;
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+  }
+
+  .input-field::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .card {
+    @apply rounded-xl p-4;
+    background: rgba(26, 26, 46, 0.6);
+    border: 1px solid rgba(74, 144, 217, 0.1);
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
