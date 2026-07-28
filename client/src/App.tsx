@@ -96,8 +96,9 @@ export default function App() {
             </div>
 
             <div className="flex justify-center gap-6 text-sm text-gray-600">
-              <span>Stage 3 of 8</span>
-              <span>Multiplayer</span>
+              <span>Stage 6 of 8</span>
+              <span>Polish</span>
+              {!isConnected && <span className="text-accent-red">Disconnected</span>}
             </div>
           </div>
         )}
