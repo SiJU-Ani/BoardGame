@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import Board from '../board/Board';
 import { DiceRoller } from '../board/DiceRoller';
+import { PropertyCard } from './PropertyCard';
+import { TradeWindow } from './TradeWindow';
+import { ChatPanel } from '../chat/ChatPanel';
+import { NotificationContainer } from '../ui/Notification';
 import { useGameStore } from '../../stores/gameStore';
 import { useLobbyStore } from '../../stores/lobbyStore';
+import { useUIStore } from '../../stores/uiStore';
 import { useSocket } from '../../hooks/useSocket';
 import { TOKEN_EMOJI } from '@worldopoly/shared';
 import { BOARD } from '@worldopoly/shared';
@@ -10,6 +15,7 @@ import { BOARD } from '@worldopoly/shared';
 export default function GameLayout() {
   const { gameState, timer } = useGameStore();
   const { playerId } = useLobbyStore();
+  const { showTradeWindow, setShowTradeWindow, selectedSpace, setSelectedSpace, showPropertyCard, setShowPropertyCard } = useUIStore();
   const { emit } = useSocket();
   const [isRolling, setIsRolling] = useState(false);
   const [zoom, setZoom] = useState(0.55);
@@ -33,7 +39,13 @@ export default function GameLayout() {
   };
 
   const handleSpaceClick = (spaceId: number) => {
-    console.log('Space clicked:', spaceId, BOARD[spaceId]?.name);
+    setSelectedSpace(spaceId);
+    setShowPropertyCard(true);
+  };
+
+  const ownerName = (ownerId: string | null) => {
+    if (!ownerId) return undefined;
+    return gameState?.players.find((p) => p.id === ownerId)?.name;
   };
 
   const die1 = gameState.diceResult?.die1 || 1;
@@ -180,12 +192,20 @@ export default function GameLayout() {
           )}
 
           {gameState.turnPhase === 'ended' && isMyTurn && (
-            <button
-              onClick={() => emit('game:endTurn')}
-              className="btn-primary w-full"
-            >
-              End Turn
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => emit('game:endTurn')}
+                className="btn-primary w-full"
+              >
+                End Turn
+              </button>
+              <button
+                onClick={() => setShowTradeWindow(true)}
+                className="btn-secondary w-full"
+              >
+                Trade
+              </button>
+            </div>
           )}
 
           {gameState.turnPhase === 'shortcut' && isMyTurn && (
@@ -236,7 +256,39 @@ export default function GameLayout() {
             )}
           </div>
         )}
+
+        {/* Mute button */}
+        <div className="mt-4 pt-4 border-t border-dark-600">
+          <button
+            onClick={() => useUIStore.getState().toggleMute()}
+            className="text-gray-500 hover:text-white transition-colors text-sm"
+          >
+            {useUIStore.getState().isMuted ? '🔇 Unmuted' : '🔊 Sound On'}
+          </button>
+        </div>
       </div>
+
+      {/* Property Card Modal */}
+      <PropertyCard
+        spaceId={selectedSpace ?? 0}
+        isOpen={showPropertyCard && selectedSpace !== null}
+        onClose={() => setShowPropertyCard(false)}
+        ownership={selectedSpace !== null ? gameState.board[selectedSpace] : undefined}
+        ownerName={selectedSpace !== null ? ownerName(gameState.board[selectedSpace]?.ownerId) : undefined}
+      />
+
+      {/* Trade Window */}
+      <TradeWindow
+        players={gameState.players}
+        isOpen={showTradeWindow}
+        onClose={() => setShowTradeWindow(false)}
+      />
+
+      {/* Chat */}
+      <ChatPanel />
+
+      {/* Notifications */}
+      <NotificationContainer />
     </div>
   );
 }
