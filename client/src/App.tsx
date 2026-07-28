@@ -7,6 +7,7 @@ import { useGameStore } from './stores/gameStore';
 import CreateRoom from './components/lobby/CreateRoom';
 import JoinRoom from './components/lobby/JoinRoom';
 import RoomLobby from './components/lobby/RoomLobby';
+import GameLayout from './components/game/GameLayout';
 
 export default function App() {
   const { screen, setScreen } = useUIStore();
@@ -116,25 +117,8 @@ export default function App() {
           <RoomLobby playerName={playerName} />
         )}
 
-        {/* Game (placeholder for Stage 6) */}
-        {screen === 'game' && (
-          <div className="text-center space-y-6">
-            <h1 className="text-4xl font-bold text-gradient">Worldopoly</h1>
-            <div className="card max-w-md mx-auto space-y-4">
-              <p className="text-gray-400">Game in progress...</p>
-              <p className="text-sm text-gray-500">
-                Board rendering coming in Stage 5. Full UI in Stage 6.
-              </p>
-              <p className="text-xs text-gray-600">
-                Room: {roomCode} | Players: {gameState?.players.length || 0} | Turn: {gameState?.turnNumber || 0}
-              </p>
-              <div className="flex gap-2 justify-center">
-                <button onClick={() => emit('game:roll')} className="btn-primary">Roll Dice</button>
-                <button onClick={() => emit('game:endTurn')} className="btn-secondary">End Turn</button>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Game */}
+        {screen === 'game' && <GameLayout />}
       </div>
     </div>
   );
