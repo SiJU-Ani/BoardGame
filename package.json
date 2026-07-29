@@ -13,11 +13,15 @@
     "dev:client": "npm run dev -w client",
     "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
     "build:shared": "npm run build -w shared",
+    "test": "npm run test:shared && npm run test:server",
+    "test:shared": "npm run test -w shared",
+    "test:server": "npm run test -w server",
     "lint": "npm run lint -w client && npm run lint -w server",
     "typecheck": "npm run typecheck -w shared && npm run typecheck -w client && npm run typecheck -w server"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "vitest": "^4.1.10"
   },
   "allowScripts": {
     "better-sqlite3@11.10.0": true,
